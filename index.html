@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EN813002 — คู่มือติวสอบ DFA, NFA และ Homework #1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#overview" class="brand" data-nav="overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="12" r="3.5"></circle>
+            <circle cx="18" cy="12" r="1.5"></circle>
+            <path d="M9 12h5.5"></path>
+            <path d="M12.5 9.5L15 12l-2.5 2.5"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">EN813002 Exam Studio</span>
+          <span class="brand-sub">ติวสอบ Nov 30 · 2569/2</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="หมวดเนื้อหาสอบ">
+        <button class="nav-tab active" data-nav="overview">ภาพรวมสอบ</button>
+        <button class="nav-tab" data-nav="dfa"><span class="nav-dot dfa"></span>CLO #1.1 DFA</button>
+        <button class="nav-tab" data-nav="nfa"><span class="nav-dot nfa"></span>CLO #1.2 NFA</button>
+        <button class="nav-tab" data-nav="hw1"><span class="nav-dot hw"></span>Quiz #1 (HW #1)</button>
+        <button class="nav-tab" data-nav="mock"><span class="nav-dot quiz"></span>จำลองสอบ</button>
+      </nav>
+
+      <div class="progress-pill" id="global-progress" title="จำนวนข้อแบบฝึกหัดที่ตอบถูก">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>ฝึกแล้ว 0/14 ข้อ</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- =====================================================================
+         VIEW 1: OVERVIEW
+         ===================================================================== -->
+    <section id="view-overview" class="view-section active">
+      <div class="hero-intro">
+        <div>
+          <h1>ติวสอบ EN813002 แบบเห็นภาพทีละขั้น</h1>
+          <p>
+            รวมเนื้อหาที่ออกสอบวันที่ <strong>30 พฤศจิกายน</strong> ครบทั้ง 3 รายการ (รวม 12.5%) พร้อมตัวจำลองการเดินสถานะของ DFA และ NFA แบบโต้ตอบ แผนผังแยกเงาพันร่าง และวิธีเขียนพิสูจน์ใน Homework #1 อย่างละเอียด
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-dfa" data-nav="dfa">เริ่มติว CLO #1.1 (DFA)</button>
+            <button class="btn btn-nfa" data-nav="nfa">เริ่มติว CLO #1.2 (NFA)</button>
+            <button class="btn" data-nav="hw1">ดูเฉลยและวิธีทำ HW #1</button>
+          </div>
+        </div>
+
+        <div class="exam-timeline">
+          <button class="timeline-row" data-nav="dfa">
+            <span class="time-chip dfa">09:00 น.</span>
+            <div class="timeline-body">
+              <div class="timeline-title">CLO #1.1 — DFA (3.5%)</div>
+              <div class="timeline-meta">ผ่าน/ไม่ผ่าน · เต็ม 25 คะแนน (ผ่าน ≥ 18)</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <button class="timeline-row" data-nav="hw1">
+            <span class="time-chip hw">09:00 น.</span>
+            <div class="timeline-body">
+              <div class="timeline-title">Quiz #1 — Homework #1 (4%)</div>
+              <div class="timeline-meta">Closed notes/book · เลือกโจทย์จาก HW #1 (อาจเปลี่ยนเลข)</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <button class="timeline-row" data-nav="nfa">
+            <span class="time-chip nfa">09:50 น.</span>
+            <div class="timeline-body">
+              <div class="timeline-title">CLO #1.2 — NFA (5%)</div>
+              <div class="timeline-meta">ผ่าน/ไม่ผ่าน · เต็ม 30 คะแนน (ผ่าน ≥ 20)</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>ตารางสรุปโครงสร้างข้อสอบและจุดเก็บคะแนน</h2>
+            <p class="panel-sub">เปรียบเทียบสิ่งที่อาจารย์วัดผลในแต่ละชุด พร้อมข้อควรระวังที่ไม่ควรเสียคะแนนฟรี</p>
+          </div>
+        </div>
+
+        <table class="study-table">
+          <thead>
+            <tr>
+              <th>รายการสอบ</th>
+              <th>รูปแบบคำถาม</th>
+              <th>เกณฑ์ผ่าน / กติกา</th>
+              <th>จุดตายที่คนมักพลาด</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CLO #1.1 (DFA)</strong><br><span class="mono">3.5% · 25 คะแนน</span></td>
+              <td>
+                1. เขียนลำดับ state ของสตริง (5 คะแนน)<br>
+                2. ตรวจ accept/reject 8 สตริง (16 คะแนน)<br>
+                3. อธิบายภาษาที่ accept (4 คะแนน)
+              </td>
+              <td>ผ่าน ≥ 18/25 คะแนน<br>(สอบซ่อมได้ห่าง 1 สัปดาห์ คะแนนลดลง)</td>
+              <td>
+                ลืมเขียน <strong>start state</strong> ตัวแรกในลำดับ (สตริงยาว 6 ต้องมี 7 state!) และลืมระบุว่า<strong>ไม่รับสตริงว่าง (ε)</strong> ตอนอธิบายภาษา
+              </td>
+            </tr>
+            <tr>
+              <td><strong>CLO #1.2 (NFA)</strong><br><span class="mono">5% · 30 คะแนน</span></td>
+              <td>
+                1. แสดงขั้นตอนแยกเงาพันร่างหรือตาราง (7 คะแนน)<br>
+                2. ตรวจ accept/reject 6 สตริง (18 คะแนน)<br>
+                3. อธิบายภาษาที่ accept (5 คะแนน)
+              </td>
+              <td>ผ่าน ≥ 20/30 คะแนน<br>(ใช้แผนผังต้นไม้หรือตารางก็ได้)</td>
+              <td>
+                ลืมแตกเงาทันทีเมื่อเจอเส้น <strong>ε-transition</strong> และหลงกลสตริงอย่าง <span class="inline-code">abbbb</span> ที่ลงท้ายด้วย <span class="inline-code">bb</span> แต่มี <span class="inline-code">b</span> เกิน!
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Quiz #1 (HW #1)</strong><br><span class="mono">4% · 100 คะแนน</span></td>
+              <td>
+                เลือกจาก 4 หัวข้อใน HW #1:<br>
+                Proofs, แปลง DFA ↔ Formal, สร้าง DFA, Closure Properties
+              </td>
+              <td>Closed notes, closed book<br>อาจเปลี่ยนตัวเลข/ตัวอักษรเล็กน้อย</td>
+              <td>
+                Induction เลขคี่ต้องก้าวเป็น <strong>k + 2</strong> (ไม่ใช่ k + 1), ลืมใส่ลูกศรออกให้ครบทุกตัวอักษรใน DFA, และใช้สลับ accept กับ NFA ไม่ได้!
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>ความต่างหัวใจหลัก: DFA vs NFA ใน 30 วินาที</h2>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="callout info" style="margin:0;">
+            <div class="callout-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 9l3 3-3 3"/></svg>
+            </div>
+            <div>
+              <strong>DFA (Deterministic Finite Automaton)</strong>
+              <p style="margin-top:0.35rem;">
+                เดินได้ทีละ <strong>1 ร่าง 1 เส้นทางเป๊ะๆ</strong> ทุก state ต้องมีลูกศรออกครบทุกตัวอักษรใน Σ อย่างละ 1 เส้นพอดี ไม่มีเส้น ε — อ่านจบแล้วหยุดที่วงกลม 2 ชั้น = <strong>accept</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="callout purple" style="margin:0;">
+            <div class="callout-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7L15.3 7.3M8.7 13.3L15.3 16.7"/></svg>
+            </div>
+            <div>
+              <strong>NFA (Nondeterministic Finite Automaton)</strong>
+              <p style="margin-top:0.35rem;">
+                ใช้คาถา<strong>แยกเงาพันร่าง</strong>ได้! หนึ่งตัวอักษรอาจแตกไปหลาย state หรือไม่มีทางไปเลย (ร่างนั้นตาย ✕) และกระโดดตามเส้น <strong>ε</strong> ได้ฟรีโดยไม่ต้องอ่านอักขระ — จบแล้วขอแค่<strong>มีอย่างน้อย 1 ร่าง</strong>อยู่ในวงกลม 2 ชั้น = <strong>accept</strong>!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: CLO #1.1 — DFA
+         ===================================================================== -->
+    <section id="view-dfa" class="view-section">
+      <div class="section-head">
+        <div>
+          <h2>CLO #1.1 — แบบทดสอบวัดความเข้าใจ DFA</h2>
+          <p>วิเคราะห์ภาพ DFA จากตัวอย่างแบบทดสอบจริง ลองเดินสถานะทีละตัวอักษร และฝึกตอบข้อ 1–3 ให้ได้เต็ม 25 คะแนน</p>
+        </div>
+        <div class="meta-badges">
+          <span class="badge dfa">น้ำหนัก 3.5%</span>
+          <span class="badge">เต็ม 25 คะแนน</span>
+          <span class="badge accept">ผ่าน ≥ 18 คะแนน</span>
+        </div>
+      </div>
+
+      <!-- DFA Interactive Simulator (Question 1) -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>ข้อ 1 (5 คะแนน) — จำลองการเดินสถานะของ DFA แบบเห็นภาพ</h3>
+            <p class="panel-sub">โจทย์: เขียนลำดับของ state ในการตรวจสอบว่า DFA นี้ accept หรือ reject สตริง <span class="inline-code">abaabb</span></p>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn btn-sm" id="dfa-preset-main">โจทย์ข้อ 1: abaabb</button>
+            <button class="btn btn-sm" id="dfa-preset-accept">ตัวอย่าง Accept: bababab</button>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <label for="dfa-input" style="font-size:0.86rem; font-weight:600;">สตริงทดสอบ:</label>
+          <input id="dfa-input" class="text-input" type="text" value="abaabb" maxlength="16" placeholder="เช่น abaabb" />
+          <button class="btn btn-dfa" id="dfa-load-btn">โหลดสตริง</button>
+          <button class="btn" id="dfa-prev-btn">← ก้าวกลับ</button>
+          <button class="btn btn-primary" id="dfa-next-btn">ก้าวถัดไป →</button>
+          <button class="btn" id="dfa-play-btn">เล่นอัตโนมัติ</button>
+          <button class="btn" id="dfa-reset-btn">เริ่มใหม่</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="svg-stage">
+            <svg id="dfa-svg" viewBox="0 0 540 310" aria-label="แผนภาพ DFA ข้อสอบ CLO 1.1"></svg>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:0.5rem; font-size:0.8rem; color:var(--ink-muted);">
+              <span><strong style="color:var(--ink-primary);">→ q1</strong> = Start state</span>
+              <span><strong style="color:var(--accept-accent);">◎ q2, q3</strong> = Accept states</span>
+              <span><strong style="color:var(--reject-accent);">○ q4</strong> = Dead / Trap state (ตกแล้วออกไม่ได้)</span>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.82rem; font-weight:600; color:var(--ink-muted); margin-bottom:0.35rem;">เทปอักขระที่กำลังอ่าน (Input Tape)</div>
+            <div class="tape-strip" id="dfa-tape"></div>
+
+            <div class="step-narration" id="dfa-narration"></div>
+
+            <div style="font-size:0.82rem; font-weight:600; color:var(--ink-muted); margin-bottom:0.35rem;">ลำดับ State ที่ต้องเขียนตอบในกระดาษข้อสอบ</div>
+            <div class="seq-chain" id="dfa-seq"></div>
+          </div>
+        </div>
+
+        <div class="callout info" style="margin-top:1.15rem; margin-bottom:0;">
+          <div class="callout-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </div>
+          <div>
+            <strong>วิธีเขียนตอบข้อ 1 ให้ได้ 5/5 เต็ม:</strong>
+            <p style="margin-top:0.25rem;">
+              เขียนเรียงตั้งแต่ Start state จนครบทุกตัวอักษร: <span class="inline-code">q1 → q2 → q3 → q2 → q4 → q4 → q4</span> (สตริง <span class="inline-code">abaabb</span> ยาว 6 ตัว จึงต้องมี <strong>7 state</strong> เสมอ!) แล้วสรุปชัดเจนว่า: <em>"state สุดท้ายคือ q4 ซึ่งไม่ใช่ accept state ดังนั้น DFA นี้ <strong>reject</strong> สตริง abaabb"</em>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DFA Question 2 Interactive Practice -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>ข้อ 2 (ข้อย่อยละ 2 คะแนน · รวม 16 คะแนน) — ฝึกตอบ Accept / Reject</h3>
+            <p class="panel-sub">ลองกดเลือกคำตอบด้วยตัวเองก่อน แล้วกด <strong>"ดูภาพการเดิน"</strong> เพื่อส่งสตริงขึ้นไปรันบนแผนภาพด้านบน</p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-sm" id="dfa-reveal-all">เฉลยทั้งหมด</button>
+            <button class="btn btn-sm" id="dfa-clear-all">ล้างคำตอบ</button>
+          </div>
+        </div>
+
+        <div class="quiz-grid" id="dfa-q2-grid"></div>
+      </div>
+
+      <!-- DFA Question 3 Explanation -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>ข้อ 3 (4 คะแนน) — อธิบายภาษาที่ DFA นี้ Recognize (Accept)</h3>
+            <p class="panel-sub">วิธีอ่านความหมายของแต่ละ state เพื่อแปลกลับเป็นภาษาคนอย่างแม่นยำ</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h4>วิธีแกะความหมายจากกราฟทีละ State</h4>
+            <ul class="proof-steps">
+              <li class="proof-step">
+                <span class="step-badge">q1</span>
+                <div><strong>จุดเริ่มต้น (ไม่ Accept):</strong> ยังไม่ได้อ่านตัวอักษรใดๆ แปลว่า<strong>สตริงว่าง (ε) ถูก reject</strong> → สตริงที่รับต้องมีความยาวอย่างน้อย 1 ตัว</div>
+              </li>
+              <li class="proof-step">
+                <span class="step-badge">q2</span>
+                <div><strong>Accept state:</strong> ตัวอักษรล่าสุดที่เพิ่งอ่านคือ <span class="inline-code">a</span> และยังไม่เคยเจอตัวซ้ำติดกัน — ถ้าได้ <span class="inline-code">b</span> สลับไป <span class="inline-code">q3</span> แต่ถ้าได้ <span class="inline-code">a</span> ซ้ำ ตกหลุม <span class="inline-code">q4</span> ทันที!</div>
+              </li>
+              <li class="proof-step">
+                <span class="step-badge">q3</span>
+                <div><strong>Accept state:</strong> ตัวอักษรล่าสุดที่เพิ่งอ่านคือ <span class="inline-code">b</span> และยังไม่เคยเจอตัวซ้ำติดกัน — ถ้าได้ <span class="inline-code">a</span> สลับไป <span class="inline-code">q2</span> แต่ถ้าได้ <span class="inline-code">b</span> ซ้ำ ตกหลุม <span class="inline-code">q4</span> ทันที!</div>
+              </li>
+              <li class="proof-step">
+                <span class="step-badge">q4</span>
+                <div><strong>Trap / Dead state (ไม่ Accept):</strong> เคยเกิด <span class="inline-code">aa</span> หรือ <span class="inline-code">bb</span> ติดกันแล้ว วนอยู่ใน <span class="inline-code">q4</span> ตลอดกาล</div>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="callout success" style="margin-top:0;">
+              <div class="callout-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <strong>แนวคำตอบเขียนส่งข้อ 3 (ครบทุกเงื่อนไขได้ 4/4):</strong>
+                <p style="margin-top:0.45rem;">
+                  "DFA นี้ accept <strong>เซตของสตริงที่ไม่เป็นสตริงว่าง</strong> (ความยาวตั้งแต่ 1 ตัวขึ้นไป) บนอักขระ {a, b} ที่<strong>ตัวอักษร a และ b สลับกันไปมาตลอดทั้งสตริง โดยไม่มีตัวอักษรเดียวกันอยู่ติดกัน</strong> (ไม่มี aa และไม่มี bb)"
+                </p>
+              </div>
+            </div>
+
+            <div class="callout warn">
+              <div class="callout-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <strong>เช็คให้ชัวร์ก่อนวางปากกา:</strong>
+                <p style="margin-top:0.3rem;">
+                  ถ้าตอบแค่ว่า "ไม่มี aa และ bb" อาจโดนหักคะแนนเพราะลืมตัด <strong>สตริงว่าง (ε)</strong> ออก! เพราะ ε ไม่มี aa/bb แต่หยุดที่ q1 ซึ่งไม่ใช่ accept state ดังนั้นต้องระบุว่า <strong>"ความยาวอย่างน้อย 1 ตัว / ไม่เป็นสตริงว่าง"</strong> ด้วยเสมอ
+                </p>
+              </div>
+            </div>
+
+            <div style="margin-top:0.85rem; font-size:0.88rem; color:var(--ink-secondary);">
+              <strong>ตัวอย่างสตริงที่อยู่ในภาษา:</strong>
+              <span class="inline-code">a</span>, <span class="inline-code">b</span>, <span class="inline-code">ab</span>, <span class="inline-code">ba</span>, <span class="inline-code">aba</span>, <span class="inline-code">bababab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: CLO #1.2 — NFA
+         ===================================================================== -->
+    <section id="view-nfa" class="view-section">
+      <div class="section-head">
+        <div>
+          <h2>CLO #1.2 — แบบทดสอบวัดความเข้าใจ NFA</h2>
+          <p>เข้าใจการแตกเงาพันร่าง (Shadow Clone) และเส้น ε-transition พร้อมภาพต้นไม้การคำนวณและตารางสำหรับทุกสตริงในข้อสอบ</p>
+        </div>
+        <div class="meta-badges">
+          <span class="badge nfa">น้ำหนัก 5%</span>
+          <span class="badge">เต็ม 30 คะแนน</span>
+          <span class="badge accept">ผ่าน ≥ 20 คะแนน</span>
+        </div>
+      </div>
+
+      <!-- NFA Interactive Simulator (Question 1) -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>ข้อ 1 (7 คะแนน) — ตัวจำลอง NFA พร้อมแผนผังแยกเงาพันร่างและตาราง</h3>
+            <p class="panel-sub">โจทย์: แสดงลำดับขั้นตอนในการตรวจสอบว่า NFA นี้ accept หรือ reject สตริง <span class="inline-code">abaabb</span></p>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn btn-sm" id="nfa-preset-main">โจทย์ข้อ 1: abaabb</button>
+            <button class="btn btn-sm" id="nfa-preset-trap">ข้อกับดัก: abbbb</button>
+            <button class="btn btn-sm" id="nfa-preset-abbb">เทียบกับ: abbb</button>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <label for="nfa-input" style="font-size:0.86rem; font-weight:600;">สตริงทดสอบ:</label>
+          <input id="nfa-input" class="text-input" type="text" value="abaabb" maxlength="10" placeholder="เช่น abaabb" />
+          <button class="btn btn-nfa" id="nfa-load-btn">โหลดสตริง</button>
+          <button class="btn" id="nfa-prev-btn">← ก้าวกลับ</button>
+          <button class="btn btn-primary" id="nfa-next-btn">ก้าวถัดไป →</button>
+          <button class="btn" id="nfa-play-btn">เล่นอัตโนมัติ</button>
+          <button class="btn" id="nfa-reset-btn">เริ่มใหม่</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="svg-stage">
+            <svg id="nfa-svg" viewBox="0 0 540 300" aria-label="แผนภาพ NFA ข้อสอบ CLO 1.2"></svg>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:0.5rem; font-size:0.8rem; color:var(--ink-muted);">
+              <span><strong style="color:var(--nfa-accent);">● ร่างที่กำลังทำงาน</strong></span>
+              <span><strong style="color:var(--eps-accent);">┄┄ เส้น ε</strong> (แตกเงากลับ state 0 ฟรีทันทีที่ถึง 1!)</span>
+              <span><strong style="color:var(--accept-accent);">◎ 3</strong> = Accept state</span>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.82rem; font-weight:600; color:var(--ink-muted); margin-bottom:0.35rem;">เทปอักขระที่กำลังอ่าน (Input Tape)</div>
+            <div class="tape-strip" id="nfa-tape"></div>
+
+            <div class="step-narration" id="nfa-narration"></div>
+
+            <div class="callout warn" style="margin:0;">
+              <div class="callout-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <div>
+                <strong>กฎทองของ NFA เครื่องนี้ (จำให้แม่น!):</strong>
+                <p style="margin-top:0.2rem; font-size:0.88rem;">
+                  ทุกครั้งที่ร่างใดเดินจาก <span class="inline-code">0</span> อ่าน <span class="inline-code">a</span> ไปถึง <span class="inline-code">1</span> — ต้อง<strong>แยกร่างตามเส้น ε กลับไปที่ <span class="inline-code">0</span> ทันที</strong>ก่อนจะอ่านตัวอักษรถัดไป! ดังนั้นหลังอ่าน <span class="inline-code">a</span> จาก <span class="inline-code">0</span> เราจะอยู่พร้อมกันที่ <strong>{1, 0}</strong> เสมอ
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Exam Representation: Shadow Clone Tree vs Active State Table -->
+        <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--border-light);">
+          <div class="panel-header" style="margin-bottom:0.85rem;">
+            <div>
+              <h4>วิธีเขียนแสดงขั้นตอนในห้องสอบ (เลือกได้ 2 แบบตามที่โจทย์แนะนำ)</h4>
+              <p class="panel-sub">สลับดูได้ทั้งแบบ <strong>แผนผังแยกเงาพันร่าง (Lecture 3 หน้า 2)</strong> และแบบ <strong>ตาราง Active States (Lecture 3 หน้า 3)</strong></p>
+            </div>
+            <div class="subtabs" role="tablist">
+              <button class="subtab active" data-nfa-view="tree">แผนผังแยกเงาพันร่าง (ต้นไม้)</button>
+              <button class="subtab" data-nfa-view="table">รูปแบบตาราง (เร็วและกันงง)</button>
+            </div>
+          </div>
+
+          <div id="nfa-view-tree">
+            <div class="tree-scroll">
+              <svg id="nfa-tree-svg" aria-label="แผนผังแยกเงาพันร่าง NFA"></svg>
+            </div>
+            <p style="font-size:0.83rem; color:var(--ink-muted); margin-top:0.6rem; margin-bottom:0;">
+              เส้นสีเขียว = เส้นทางที่รอดจนถึง Accept state <span class="inline-code">3</span> · เส้นประสีส้ม = กระโดดฟรีด้วย <span class="inline-code">ε</span> · กากบาทสีแดง <span class="inline-code">✕</span> = ร่างที่ไม่มีลูกศรไปต่อ (ตาย)
+            </p>
+          </div>
+
+          <div id="nfa-view-table" style="display:none;">
+            <div style="overflow-x:auto;">
+              <table class="nfa-table" id="nfa-trace-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NFA Question 2 Practice -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>ข้อ 2 (ข้อย่อยละ 3 คะแนน · รวม 18 คะแนน) — ฝึกตอบ Accept / Reject</h3>
+            <p class="panel-sub">ข้อละ 3 คะแนน! ห้ามพลาดเด็ดขาด โดยเฉพาะข้อสุดท้าย <span class="inline-code">abbbb</span> ที่เป็นข้อกับดัก</p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-sm" id="nfa-reveal-all">เฉลยทั้งหมด</button>
+            <button class="btn btn-sm" id="nfa-clear-all">ล้างคำตอบ</button>
+          </div>
+        </div>
+
+        <div class="quiz-grid" id="nfa-q2-grid"></div>
+      </div>
+
+      <!-- NFA Question 3 Explanation -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>ข้อ 3 (5 คะแนน) — อธิบายภาษาที่ NFA นี้ Recognize (Accept)</h3>
+            <p class="panel-sub">แกะโครงสร้างวงรอบ (Loop) และทางออก (Exit) ให้เห็นภาพชัดเจน</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h4>แกะโครงสร้าง NFA ออกเป็น 2 ท่อน</h4>
+            <div class="pattern-bar">
+              <span class="pat-chip prefix">ท่อนวนที่ state 0: (a | ab)*</span>
+              <span style="font-weight:700; color:var(--ink-muted);">+</span>
+              <span class="pat-chip suffix">ท่อนออกสู่ accept 3: bb</span>
+            </div>
+
+            <ul class="proof-steps">
+              <li class="proof-step">
+                <span class="step-badge">1</span>
+                <div>
+                  <strong>วิธีวนกลับ state 0 มีแค่ 2 ทาง:</strong><br>
+                  • เดิน <span class="inline-code">0 —a→ 1 —ε→ 0</span> ได้บล็อก <strong>a</strong><br>
+                  • เดิน <span class="inline-code">0 —a→ 1 —b→ 0</span> ได้บล็อก <strong>ab</strong><br>
+                  สังเกตว่าไม่สามารถอ่าน <span class="inline-code">b</span> ตัวเดียวแล้ววนกลับ 0 ได้! ทุก <span class="inline-code">b</span> ในท่อนหน้าต้องติดมากับ <span class="inline-code">a</span> ข้างหน้าเสมอ
+                </div>
+              </li>
+              <li class="proof-step">
+                <span class="step-badge">2</span>
+                <div>
+                  <strong>วิธีจบที่ accept state 3 มีแค่ทางเดียว:</strong><br>
+                  เดิน <span class="inline-code">0 —b→ 2 —b→ 3</span> ซึ่งอ่าน <strong>bb</strong> แล้วต้อง<strong>หยุดทันที</strong> (state 3 ไม่มีลูกศรออก)
+                </div>
+              </li>
+              <li class="proof-step">
+                <span class="step-badge">3</span>
+                <div>
+                  <strong>ทำไม <span class="inline-code">abbb</span> ผ่าน แต่ <span class="inline-code">abbbb</span> ไม่ผ่าน?</strong><br>
+                  • <span class="inline-code">abbb</span> แบ่งเป็น <span class="pat-chip prefix" style="padding:0.1rem 0.4rem; font-size:0.82rem;">ab</span> + <span class="pat-chip suffix" style="padding:0.1rem 0.4rem; font-size:0.82rem;">bb</span> → <strong>Accept!</strong><br>
+                  • <span class="inline-code">abbbb</span> แบ่งเป็น <span class="pat-chip prefix" style="padding:0.1rem 0.4rem; font-size:0.82rem;">ab</span> + <span class="pat-chip bad" style="padding:0.1rem 0.4rem; font-size:0.82rem;">b</span> + <span class="pat-chip suffix" style="padding:0.1rem 0.4rem; font-size:0.82rem;">bb</span> → เหลือ <span class="inline-code">b</span> เดี่ยวๆ ที่วนกลับ 0 ไม่ได้ → <strong>Reject!</strong>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="callout success" style="margin-top:0;">
+              <div class="callout-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <strong>แนวคำตอบเขียนส่งข้อ 3 (เขียนให้ชัดได้ 5/5 เต็ม):</strong>
+                <p style="margin-top:0.45rem;">
+                  "NFA นี้ accept เซตของสตริงในรูปแบบ <span class="inline-code">(a ∪ ab)* bb</span> นั่นคือ สตริงที่ประกอบด้วยกลุ่มของ <strong>a</strong> หรือ <strong>ab</strong> ต่อกันกี่ครั้งก็ได้ (0 ครั้งขึ้นไป) แล้ว<strong>ลงท้ายด้วย bb</strong>"
+                </p>
+                <p style="margin-top:0.45rem; font-size:0.9rem;">
+                  <strong>หรืออธิบายเป็นเงื่อนไข:</strong> สตริงที่ลงท้ายด้วย <span class="inline-code">bb</span> โดยส่วนที่อยู่ก่อน <span class="inline-code">bb</span> สุดท้ายต้อง<strong>ไม่ขึ้นต้นด้วย b</strong> และ<strong>ไม่มี bb อยู่ข้างใน</strong> (พูดง่ายๆ คือ สตริงคือ <span class="inline-code">bb</span> พอดี หรือขึ้นต้นด้วย <span class="inline-code">a</span>, ลงท้ายด้วย <span class="inline-code">bb</span> และทุกตัว <span class="inline-code">b</span> ก่อน <span class="inline-code">bb</span> สุดท้ายต้องตามหลัง <span class="inline-code">a</span> เสมอ)
+                </p>
+              </div>
+            </div>
+
+            <div class="callout warn">
+              <div class="callout-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <strong>อย่าตอบแค่ "สตริงที่ลงท้ายด้วย bb"!</strong>
+                <p style="margin-top:0.25rem; font-size:0.88rem;">
+                  เพราะ <span class="inline-code">bbb</span>, <span class="inline-code">babb</span>, <span class="inline-code">abbbb</span> ล้วนลงท้ายด้วย <span class="inline-code">bb</span> แต่ถูก <strong>reject</strong> หมด! ต้องระบุเงื่อนไขของส่วนหน้า <span class="inline-code">(a | ab)*</span> ด้วย
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: QUIZ #1 — HOMEWORK #1
+         ===================================================================== -->
+    <section id="view-hw1" class="view-section">
+      <div class="section-head">
+        <div>
+          <h2>Quiz #1 — เจาะลึก Homework #1 ครบทั้ง 4 ข้อ</h2>
+          <p>อาจารย์แจ้งว่า Quiz #1 (Closed book/notes) จะเลือกโจทย์จาก Homework #1 มาออกและอาจเปลี่ยนตัวเลขหรือตัวอักษรเล็กน้อย — ทำความเข้าใจวิธีคิดและภาพประกอบทุกข้อที่นี่</p>
+        </div>
+        <div class="meta-badges">
+          <span class="badge hw">น้ำหนัก 4%</span>
+          <span class="badge warn">Closed Notes / Book</span>
+        </div>
+      </div>
+
+      <div class="hw-pills" role="tablist">
+        <button class="hw-pill active" data-hw="p1">Problem 1 · Proofs (3 ข้อย่อย)</button>
+        <button class="hw-pill" data-hw="p2">Problem 2 · DFA ↔ Formal</button>
+        <button class="hw-pill" data-hw="p3">Problem 3 · สร้าง DFA (3 ภาษา)</button>
+        <button class="hw-pill" data-hw="p4">Problem 4 · Regular Languages</button>
+      </div>
+
+      <!-- PROBLEM 1: PROOFS -->
+      <div id="hw-p1" class="hw-pane active">
+        <!-- 1(a) Graph Degree -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Problem 1(a) — กราฟที่มี ≥ 2 node ต้องมีอย่างน้อย 1 คู่ที่ degree เท่ากัน</h3>
+              <p class="panel-sub">เทคนิค: <strong>Pigeonhole Principle (หลักรังนกพิราบ)</strong> + ความจริงที่ว่า degree 0 กับ n − 1 อยู่ด้วยกันไม่ได้</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
+                <span style="font-size:0.86rem; font-weight:600;">ทดลองกดสลับกรณี (จำนวน node n = <span id="p1a-n-val" class="mono">4</span>)</span>
+                <div style="display:flex; gap:0.35rem;">
+                  <button class="btn btn-sm" data-p1a-n="3">n=3</button>
+                  <button class="btn btn-sm btn-primary" data-p1a-n="4">n=4</button>
+                  <button class="btn btn-sm" data-p1a-n="5">n=5</button>
+                  <button class="btn btn-sm" id="p1a-toggle-case">สลับกรณีมี node โดดเดี่ยว</button>
+                </div>
+              </div>
+              <div class="svg-stage">
+                <svg id="p1a-svg" viewBox="0 0 460 260" aria-label="ภาพประกอบหลักรังนกพิราบของกราฟ"></svg>
+                <div id="p1a-caption" style="font-size:0.84rem; color:var(--ink-secondary); text-align:center; margin-top:0.5rem;"></div>
+              </div>
+            </div>
+
+            <div>
+              <h4>โครงร่างการเขียนพิสูจน์ในห้องสอบ</h4>
+              <ul class="proof-steps">
+                <li class="proof-step">
+                  <span class="step-badge">1</span>
+                  <div>ให้กราฟ <strong>G</strong> (simple graph) มีจำนวน node เท่ากับ <strong>n ≥ 2</strong></div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">2</span>
+                  <div>แต่ละ node เชื่อมกับ node อื่นได้ตั้งแต่ 0 ถึง n − 1 เส้น ดังนั้นค่า degree ที่เป็นไปได้คือเซต <span class="inline-code">{0, 1, 2, ..., n − 1}</span> (มี n ค่า)</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">3</span>
+                  <div><strong>หัวใจสำคัญ:</strong> ค่า degree <strong>0</strong> และ <strong>n − 1</strong> ไม่สามารถเกิดขึ้นพร้อมกันในกราฟเดียวกันได้ เพราะถ้ามี node ที่ degree = n − 1 แปลว่า node นั้นเชื่อมกับ<em>ทุก node ที่เหลือ</em> จึงเป็นไปไม่ได้ที่จะมี node ที่มี degree = 0</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">4</span>
+                  <div>ดังนั้นค่า degree ที่เกิดได้จริงในกราฟนี้มีได้อย่างมากเพียง <strong>n − 1 ค่า</strong> (คือ {0, ..., n − 2} หรือ {1, ..., n − 1})</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">5</span>
+                  <div>เรามี <strong>n</strong> node (นกพิราบ) แต่มีค่า degree ที่เป็นไปได้มากสุด <strong>n − 1</strong> ค่า (รัง) → โดย <strong>Pigeonhole Principle</strong> จะต้องมี node อย่างน้อย 2 ตัวที่มี degree เท่ากันเสมอ ∎</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1(b) Prefix-Free Language -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Problem 1(b) — Prefix-Free Language ขนาด n ตัว บน Σ = {a, b, c}</h3>
+              <p class="panel-sub">นิยาม: ภาษา L เป็น Prefix-Free ก็ต่อเมื่อ ไม่มีสตริงต่างกัน x ≠ y ใน L ที่ x เป็นคำนำหน้า (prefix) ของ y</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <div class="range-row">
+                <label for="p1b-slider" style="font-size:0.88rem; font-weight:600;">ปรับค่า n:</label>
+                <input id="p1b-slider" type="range" min="1" max="6" value="4" />
+                <span class="badge hw" id="p1b-n-badge">n = 4</span>
+              </div>
+              <div class="svg-stage">
+                <svg id="p1b-svg" viewBox="0 0 460 250" aria-label="แผนภาพ Prefix Tree ของภาษา L_n"></svg>
+                <div id="p1b-set-text" class="mono" style="font-size:0.86rem; color:var(--hw-accent); font-weight:700; margin-top:0.5rem;"></div>
+              </div>
+              <p style="font-size:0.83rem; color:var(--ink-muted); margin-top:0.5rem;">
+                สังเกตบนต้นไม้ (Trie): ทุกคำในเซต <span class="inline-code">L_n = { b, ab, aab, ..., a^(n-1)b }</span> อยู่ตรง<strong>ปลายกิ่ง (leaf)</strong> ทั้งหมด ไม่มีคำไหนเป็นทางผ่านไปสู่คำอื่น!
+              </p>
+            </div>
+
+            <div>
+              <h4>วิธีเขียนพิสูจน์ (Proof by Construction — สั้น คม สมบูรณ์ 100%)</h4>
+              <ul class="proof-steps">
+                <li class="proof-step">
+                  <span class="step-badge">1</span>
+                  <div>สำหรับทุก n ≥ 1 กำหนดภาษา:<br><span class="inline-code">L_n = { a^i b | 0 ≤ i ≤ n − 1 } = { b, ab, aab, ..., a^(n-1)b }</span></div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">2</span>
+                  <div><strong>ตรวจจำนวนสมาชิก:</strong> i มีค่า 0 ถึง n − 1 ทั้งหมด <strong>n ค่า</strong> และสตริงแต่ละตัวมีความยาวต่างกัน (1, 2, ..., n) จึงไม่ซ้ำกันเลย → มีสมาชิกครบ n ตัว</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">3</span>
+                  <div><strong>ตรวจว่าเป็น Prefix-Free:</strong> พิจารณา x = a^i b และ y = a^j b ที่ต่างกัน (i ≠ j)<br>
+                    • กรณี <strong>i &gt; j</strong>: x ยาวกว่า y (i + 1 &gt; j + 1) จึงเป็น prefix ของ y ไม่ได้<br>
+                    • กรณี <strong>i &lt; j</strong>: อักขระตำแหน่งที่ i + 1 ของ x คือ <strong>b</strong> แต่ของ y คือ <strong>a</strong> (เพราะ y ขึ้นต้นด้วย a^j ซึ่ง j ≥ i + 1) เนื่องจาก b ≠ a ดังนั้น x ไม่เป็น prefix ของ y</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">4</span>
+                  <div>สรุปได้ว่า L_n เป็น Prefix-Free Language ที่มีสมาชิก n ตัวสำหรับทุก n ≥ 1 ∎</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1(c) Odd Sum Induction -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Problem 1(c) — พิสูจน์ผลบวกจำนวนเต็มบวกคี่ด้วย Induction</h3>
+              <p class="panel-sub">พิสูจน์ว่าสำหรับทุกจำนวนเต็มบวกคี่ n: <strong>1 + 3 + 5 + ⋯ + n = ((n + 1) / 2)²</strong></p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <div class="range-row">
+                <label for="p1c-slider" style="font-size:0.88rem; font-weight:600;">จำนวนชั้นของเลขคี่:</label>
+                <input id="p1c-slider" type="range" min="1" max="6" value="4" />
+                <span class="badge hw" id="p1c-badge">n = 7 (4 ชั้น)</span>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:0.65rem; padding:1rem; background:var(--bg-canvas); border:1px solid var(--border-light); border-radius:var(--r-md);">
+                <div id="p1c-blocks" class="odd-blocks-grid"></div>
+                <div id="p1c-eq" class="mono" style="font-size:0.9rem; font-weight:700; color:var(--ink-primary); text-align:center;"></div>
+              </div>
+              <p style="font-size:0.83rem; color:var(--ink-muted); margin-top:0.5rem;">
+                ภาพเรขาคณิตช่วยให้เห็นจริง: ทุกครั้งที่บวกเลขคี่ตัวถัดไป (ชั้นรูปตัว L สีใหม่) จะต่อเต็มเป็น<strong>สี่เหลี่ยมจัตุรัสขนาดใหญ่ขึ้นทีละ 1 ด้าน</strong>พอดี!
+              </p>
+            </div>
+
+            <div>
+              <h4>การพิสูจน์ 3 ขั้นตอน (ระวัง: ก้าวของเลขคี่คือ k → k + 2!)</h4>
+              <ul class="proof-steps">
+                <li class="proof-step">
+                  <span class="step-badge">1</span>
+                  <div>
+                    <strong>Base Case (n = 1):</strong><br>
+                    ซ้าย (LHS) = <span class="inline-code">1</span><br>
+                    ขวา (RHS) = <span class="inline-code">((1 + 1) / 2)² = 1² = 1</span><br>
+                    LHS = RHS → Base Case เป็นจริง ✓
+                  </div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">2</span>
+                  <div>
+                    <strong>Inductive Hypothesis:</strong><br>
+                    สมมติให้สมการเป็นจริงสำหรับจำนวนเต็มบวกคี่ <strong>k ≥ 1</strong>:<br>
+                    <span class="inline-code">1 + 3 + 5 + ... + k = ((k + 1) / 2)²</span>
+                  </div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">3</span>
+                  <div>
+                    <strong>Inductive Step (พิสูจน์สำหรับเลขคี่ถัดไป k + 2):</strong><br>
+                    ต้องการแสดงว่าผลบวกถึง k + 2 เท่ากับ <span class="inline-code">((k + 3) / 2)²</span>
+                    <div class="math-block" style="margin:0.5rem 0 0; font-size:0.84rem;">LHS = (1 + 3 + ... + k) + (k + 2)
+    = ((k + 1) / 2)² + (k + 2)     [แทนสมมติฐาน]
+    = (k² + 2k + 1) / 4 + (4k + 8) / 4
+    = (k² + 6k + 9) / 4
+    = (k + 3)² / 4
+    = ((k + 3) / 2)² = RHS  ∎</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROBLEM 2: DFA FORMAL <-> DIAGRAM -->
+      <div id="hw-p2" class="hw-pane">
+        <!-- 2(a) -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Problem 2(a) — วาดรูป DFA จาก Formal Description</h3>
+              <p class="panel-sub">กดทีละขั้นเพื่อดูลำดับการวาดรูปให้เรียบร้อยและไม่มีทางลืมลูกศร</p>
+            </div>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" data-p2a-step="4">แสดงครบทุกขั้น</button>
+              <button class="btn btn-sm" data-p2a-step="1">1. วงกลม</button>
+              <button class="btn btn-sm" data-p2a-step="2">2. Start/Accept</button>
+              <button class="btn btn-sm" data-p2a-step="3">3. เส้น 0</button>
+              <button class="btn btn-sm" data-p2a-step="4">4. เส้น 1 (ครบ)</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <div class="math-block" style="margin-top:0;">Q  = { q1, q2, q3, q4 }
+Σ  = { 0, 1 }
+q0 = q1
+F  = { q2, q4 }</div>
+              <table class="delta-table">
+                <thead>
+                  <tr><th>State</th><th>อ่าน 0</th><th>อ่าน 1</th><th>บทบาท</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>→ q1</td><td>q4</td><td>q2</td><td>Start</td></tr>
+                  <tr><td>◎ q2</td><td>q1</td><td>q3</td><td>Accept</td></tr>
+                  <tr><td>q3</td><td>q3</td><td>q3</td><td>Trap (วน 0,1)</td></tr>
+                  <tr><td>◎ q4</td><td>q3</td><td>q1</td><td>Accept</td></tr>
+                </tbody>
+              </table>
+              <div class="callout info" style="margin-bottom:0;">
+                <div class="callout-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <strong>เช็คความครบก่อนส่ง:</strong> ทั้ง 4 state ต้องมีลูกศรออกทั้ง <span class="inline-code">0</span> และ <span class="inline-code">1</span> ครบทุกจุด (q3 ใส่ self-loop <span class="inline-code">0, 1</span> รวมเป็นเส้นเดียวได้)
+                </div>
+              </div>
+            </div>
+
+            <div class="svg-stage">
+              <svg id="p2a-svg" viewBox="0 0 460 320" aria-label="แผนภาพ DFA เฉลย Problem 2(a)"></svg>
+              <div id="p2a-step-note" style="font-size:0.84rem; color:var(--ink-secondary); margin-top:0.5rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2(b) -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Problem 2(b) — แปลงรูป DFA เป็น Formal Description (5-Tuple)</h3>
+              <p class="panel-sub">คลิกที่ <strong>State บนรูป</strong> หรือ <strong>แถวในตาราง</strong> เพื่อเช็กลูกศรของแต่ละ state ทีละคู่</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="svg-stage">
+              <svg id="p2b-svg" viewBox="0 0 460 320" aria-label="แผนภาพ DFA โจทย์ Problem 2(b)"></svg>
+              <div style="font-size:0.82rem; color:var(--ink-muted); margin-top:0.45rem;">คลิกที่ q1, q2, q3 หรือ q4 เพื่อไฮไลต์ลูกศรออกของ state นั้น</div>
+            </div>
+
+            <div>
+              <div class="math-block" style="margin-top:0;">M = (Q, Σ, δ, q0, F) โดยที่:
+Q  = { q1, q2, q3, q4 }
+Σ  = { a, b }
+q0 = q1
+F  = { q1, q4 }  ← ระวัง! q1 เป็นทั้ง Start และ Accept!</div>
+              <table class="delta-table" id="p2b-table">
+                <thead>
+                  <tr><th>State (q)</th><th>δ(q, a)</th><th>δ(q, b)</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-p2b-state="q1"><td>→ ◎ q1</td><td>q1</td><td>q2</td></tr>
+                  <tr data-p2b-state="q2"><td>q2</td><td>q3</td><td>q4</td></tr>
+                  <tr data-p2b-state="q3"><td>q3</td><td>q2</td><td>q1</td></tr>
+                  <tr data-p2b-state="q4"><td>◎ q4</td><td>q3</td><td>q4</td></tr>
+                </tbody>
+              </table>
+              <div class="callout warn" style="margin-bottom:0;">
+                <div class="callout-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div>
+                  <strong>สังเกตจุดที่คนตาลายบ่อย:</strong> ระหว่าง <span class="inline-code">q2</span> กับ <span class="inline-code">q3</span> มีลูกศรสวนกัน 2 เส้นที่เป็น <strong>a ทั้งคู่</strong> (q2 —a→ q3 และ q3 —a→ q2) และ <span class="inline-code">q1</span> มีวงกลม 2 ชั้นด้วย อย่าลืมใส่ใน F!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROBLEM 3: LANGUAGES -->
+      <div id="hw-p3" class="hw-pane">
+        <!-- 3.1 ends with aba -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Problem 3.1 — สร้าง DFA: A = { w ∈ {a,b}* : w ลงท้ายด้วย aba }</h3>
+              <p class="panel-sub">เทคนิค: สร้าง state จำความคืบหน้าของคำว่า <span class="inline-code">aba</span> และระวังเส้นถอยหลังเมื่อไม่ตรง!</p>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <label for="p3a-input" style="font-size:0.86rem; font-weight:600;">ลองทดสอบสตริง:</label>
+            <input id="p3a-input" class="text-input" type="text" value="ababa" maxlength="14" />
+            <button class="btn btn-dfa" id="p3a-run-btn">รันตรวจสอบ</button>
+            <button class="btn btn-sm" data-p3a-sample="aba">aba</button>
+            <button class="btn btn-sm" data-p3a-sample="ababa">ababa (ซ้อนกัน!)</button>
+            <button class="btn btn-sm" data-p3a-sample="aabaa">aabaa</button>
+            <button class="btn btn-sm" data-p3a-sample="abab">abab</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="p3a-svg" viewBox="0 0 640 245" aria-label="DFA สำหรับภาษาลงท้ายด้วย aba"></svg>
+            <div id="p3a-result" style="font-size:0.88rem; font-weight:600; margin-top:0.55rem;"></div>
+          </div>
+
+          <div class="callout warn" style="margin-bottom:0;">
+            <div class="callout-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <strong>2 เส้นถอยหลังที่คนผิดบ่อยที่สุดตอนออกจาก q3 (ลงท้าย aba):</strong>
+              <p style="margin-top:0.25rem;">
+                • อยู่ q3 (ลงท้าย <span class="inline-code">aba</span>) แล้วอ่าน <strong>b</strong> → กลายเป็น <span class="inline-code">abab</span> ซึ่งลงท้ายด้วย <strong>ab</strong>! ต้องถอยไป <strong>q2</strong> (ไม่ใช่ q0!) เพื่อให้ <span class="inline-code">ababa</span> accept ได้<br>
+                • อยู่ q3 แล้วอ่าน <strong>a</strong> → กลายเป็น <span class="inline-code">abaa</span> ซึ่งลงท้ายด้วย <strong>a</strong>! ต้องถอยไป <strong>q1</strong> (และเช่นเดียวกัน q1 อ่าน a วนที่ q1!)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 odd 0s OR at most one 1 -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Problem 3.2 — สร้าง DFA: B = { w : มี 0 เป็นจำนวนคี่ หรือ มี 1 ไม่เกินหนึ่งตัว }</h3>
+              <p class="panel-sub">เทคนิคตาราง Grid 2×3 (Product Construction): แถวจำจำนวน 0 (คู่/คี่) · คอลัมน์จำจำนวน 1 (0, 1, 2+)</p>
+            </div>
+            <div class="subtabs">
+              <button class="subtab active" data-p3b-mode="or">โจทย์จริง: หรือ (OR)</button>
+              <button class="subtab" data-p3b-mode="and">ถ้า Quiz เปลี่ยนเป็น: และ (AND)</button>
+            </div>
+          </div>
+
+          <div class="grid-dfa-wrap">
+            <div class="svg-stage">
+              <svg id="p3b-svg" viewBox="0 0 560 320" aria-label="DFA แบบตาราง 6 สถานะสำหรับ Problem 3.2"></svg>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem; align-items:center;">
+                <span style="font-size:0.84rem; font-weight:600;">กดป้อนทีละบิตเพื่อดูหมากเดิน:</span>
+                <button class="btn btn-sm btn-dfa" id="p3b-feed-0">+ อ่าน 0 (สลับแถว)</button>
+                <button class="btn btn-sm btn-nfa" id="p3b-feed-1">+ อ่าน 1 (ขยับขวา)</button>
+                <button class="btn btn-sm" id="p3b-reset">รีเซ็ตเป็น ε</button>
+              </div>
+              <div id="p3b-status" class="mono" style="font-size:0.86rem; margin-top:0.55rem; font-weight:600;"></div>
+            </div>
+
+            <div>
+              <h4>วิธีสร้างตาราง 6 State ภายใน 1 นาที</h4>
+              <ul class="proof-steps">
+                <li class="proof-step">
+                  <span class="step-badge">1</span>
+                  <div><strong>แกนตั้ง (2 แถว):</strong> จำจำนวนเลข <span class="inline-code">0</span> ว่าเป็น <strong>คู่ (E)</strong> หรือ <strong>คี่ (O)</strong> → ทุกครั้งที่อ่าน <span class="inline-code">0</span> ลูกศรจะวิ่งสลับบน–ล่าง</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">2</span>
+                  <div><strong>แกนนอน (3 คอลัมน์):</strong> จำจำนวนเลข <span class="inline-code">1</span> ว่าเจอแล้ว <strong>0 ตัว</strong>, <strong>1 ตัว</strong>, หรือ <strong>≥ 2 ตัว (2+)</strong> → ทุกครั้งที่อ่าน <span class="inline-code">1</span> ขยับไปทางขวา 1 ช่อง (ถึง 2+ แล้ววนอยู่ที่เดิม)</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">3</span>
+                  <div><strong>เลือก Accept States (วงกลม 2 ชั้น):</strong><br>
+                    • โจทย์คำว่า <strong>"หรือ (OR)"</strong> → ขอแค่เข้าเงื่อนไขใดเงื่อนไขหนึ่ง! จึง Accept ถึง <strong>5 จาก 6 ช่อง</strong> (ยกเว้น <span class="inline-code">(E, 2+)</span> ช่องเดียว!)<br>
+                    • ถ้า Quiz เปลี่ยนเป็น <strong>"และ (AND)"</strong> → ใช้รูปเดิมเป๊ะ! เปลี่ยนวงกลม 2 ชั้นเหลือแค่ <strong>(O, 0)</strong> กับ <strong>(O, 1)</strong>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.3 exists i: w_i = x -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Problem 3.3 — สร้าง DFA: C = { w ∈ {x,y,z}* : ∃i ∈ {1, ..., |w|} : w_i = x }</h3>
+              <p class="panel-sub">แปลสัญลักษณ์คณิตศาสตร์: "มีตำแหน่งที่ i อย่างน้อย 1 ตำแหน่งที่เป็นตัว x" = <strong>สตริงที่มี x อย่างน้อย 1 ตัว</strong></p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="svg-stage">
+              <svg id="p3c-svg" viewBox="0 0 460 190" aria-label="DFA 2 สถานะสำหรับภาษาที่มีตัว x อย่างน้อย 1 ตัว"></svg>
+            </div>
+            <div>
+              <ul class="proof-steps" style="margin-top:0;">
+                <li class="proof-step">
+                  <span class="step-badge">q0</span>
+                  <div><strong>ยังไม่เคยเจอ x (Start, ไม่ Accept):</strong> อ่าน <span class="inline-code">y, z</span> วนอยู่ที่เดิม · อ่าน <span class="inline-code">x</span> กระโดดไป <span class="inline-code">q1</span></div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">q1</span>
+                  <div><strong>เจอ x แล้วอย่างน้อย 1 ตัว (Accept):</strong> หลังจากนี้จะอ่าน <span class="inline-code">x, y, z</span> อะไรก็ตามก็วนอยู่ใน <span class="inline-code">q1</span> ตลอดไป!</div>
+                </li>
+              </ul>
+              <div class="callout info" style="margin-bottom:0;">
+                <div class="callout-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div>
+                  <strong>ข้อควรระวัง:</strong> อย่าลืมใส่ลูกศร <span class="inline-code">y, z</span> และ <span class="inline-code">x, y, z</span> ให้ครบทุกตัวอักษรใน Σ = {x, y, z}! (สตริงว่าง ε จะอยู่ที่ q0 → reject ซึ่งถูกต้องเพราะไม่มีตำแหน่ง i)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROBLEM 4: REGULAR LANGUAGES -->
+      <div id="hw-p4" class="hw-pane">
+        <!-- 4(a) Intersection -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Problem 4(a) — พิสูจน์ว่า Intersection ของ Regular Languages เป็น Regular</h3>
+              <p class="panel-sub">A ∩ B = { w | w ∈ A and w ∈ B } · เทคนิค: <strong>Product Construction</strong> (รัน DFA สองเครื่องพร้อมกัน)</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="svg-stage">
+              <svg id="p4a-svg" viewBox="0 0 460 270" aria-label="แผนภาพ Product Construction ของ Intersection"></svg>
+              <p style="font-size:0.82rem; color:var(--ink-muted); margin-top:0.5rem; margin-bottom:0; text-align:center;">
+                เครื่อง M จำสถานะเป็นคู่อันดับ (r1, r2) เดินพร้อมกันเมื่ออ่านตัวอักษร a — จะ Accept ก็ต่อเมื่อ<strong>ทั้งคู่</strong>ถึง Accept state!
+              </p>
+            </div>
+
+            <div>
+              <h4>บทพิสูจน์ฉบับพร้อมเขียนในห้องสอบ</h4>
+              <ul class="proof-steps">
+                <li class="proof-step">
+                  <span class="step-badge">1</span>
+                  <div>เนื่องจาก A และ B เป็น regular languages จะมี DFA สองเครื่อง:<br>
+                    <span class="inline-code">M1 = (Q1, Σ, δ1, q1, F1)</span> ที่ recognize A<br>
+                    <span class="inline-code">M2 = (Q2, Σ, δ2, q2, F2)</span> ที่ recognize B</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">2</span>
+                  <div>สร้าง DFA ใหม่ <span class="inline-code">M = (Q, Σ, δ, q0, F)</span> โดยกำหนดให้:
+                    <div class="math-block" style="margin:0.45rem 0 0; font-size:0.84rem;">• Q  = Q1 × Q2 = { (r1, r2) | r1 ∈ Q1, r2 ∈ Q2 }
+• δ((r1, r2), a) = ( δ1(r1, a), δ2(r2, a) )
+• q0 = (q1, q2)
+• F  = F1 × F2 = { (r1, r2) | r1 ∈ F1 และ r2 ∈ F2 }</div>
+                  </div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">3</span>
+                  <div>M จะ accept สตริง w ก็ต่อเมื่ออ่าน w จบที่ (r1, r2) ∈ F1 × F2 ซึ่งหมายความว่า r1 ∈ F1 (M1 accept w) <strong>และ</strong> r2 ∈ F2 (M2 accept w)</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">4</span>
+                  <div>ดังนั้น L(M) = A ∩ B เนื่องจากมี DFA ที่ recognize A ∩ B จึงสรุปว่า A ∩ B เป็น regular language ∎</div>
+                </li>
+              </ul>
+              <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.6rem; margin-bottom:0;">
+                <strong>เทียบกับ Union (A ∪ B):</strong> เปลี่ยนแค่บรรทัด F เป็น <span class="inline-code">F = (F1 × Q2) ∪ (Q1 × F2)</span> (ขอแค่เครื่องใดเครื่องหนึ่ง accept!)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4(b) Complement -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Problem 4(b) — พิสูจน์ว่า Complement ของ Regular Language เป็น Regular</h3>
+              <p class="panel-sub">Ā = { w | w ∉ A } · เทคนิค: สลับ Accept state กับ Non-accept state บน DFA (<span class="inline-code">F' = Q \ F</span>)</p>
+            </div>
+            <button class="btn btn-dfa" id="p4b-flip-btn">กดสลับ Accept ↔ Non-accept ดูภาพ!</button>
+          </div>
+
+          <div class="two-col">
+            <div class="svg-stage">
+              <svg id="p4b-svg" viewBox="0 0 460 220" aria-label="แผนภาพการกลับ Accept state สำหรับ Complement"></svg>
+              <div id="p4b-label" style="font-size:0.86rem; font-weight:700; color:var(--dfa-accent); margin-top:0.5rem;"></div>
+            </div>
+
+            <div>
+              <h4>บทพิสูจน์ฉบับพร้อมเขียนในห้องสอบ</h4>
+              <ul class="proof-steps">
+                <li class="proof-step">
+                  <span class="step-badge">1</span>
+                  <div>เนื่องจาก A เป็น regular language จะมี <strong>DFA</strong> <span class="inline-code">M = (Q, Σ, δ, q0, F)</span> ที่ recognize A</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">2</span>
+                  <div>สร้าง DFA ใหม่ <span class="inline-code">M' = (Q, Σ, δ, q0, F')</span> โดยใช้ Q, Σ, δ, q0 เดิมทั้งหมด แต่เปลี่ยนเซต accept states เป็น:<br>
+                  <span class="inline-code">F' = Q \ F</span> (สลับวงกลม 1 ชั้นเป็น 2 ชั้น และ 2 ชั้นเป็น 1 ชั้น)</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">3</span>
+                  <div>สำหรับทุกสตริง w ∈ Σ* เนื่องจาก M เป็น DFA (มีเส้นทางเดียวเสมอ) เมื่ออ่าน w จบที่ state q:<br>
+                    M' accept w ⇔ q ∈ Q \ F ⇔ q ∉ F ⇔ M reject w ⇔ w ∉ A ⇔ w ∈ Ā</div>
+                </li>
+                <li class="proof-step">
+                  <span class="step-badge">4</span>
+                  <div>ดังนั้น L(M') = Ā เนื่องจากมี DFA ที่ recognize Ā สรุปได้ว่า Ā เป็น regular language ∎</div>
+                </li>
+              </ul>
+
+              <div class="callout warn" style="margin-bottom:0;">
+                <div class="callout-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div>
+                  <strong>จุดสำคัญมาก:</strong> ต้องระบุชัดเจนว่า M เป็น <strong>DFA</strong> (ห้ามเขียน NFA!) เพราะการสลับ F' = Q \ F ใช้ไม่ได้กับ NFA ที่มีหลายเส้นทางพร้อมกัน
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 5: MOCK EXAM & CHECKLIST
+         ===================================================================== -->
+    <section id="view-mock" class="view-section">
+      <div class="section-head">
+        <div>
+          <h2>โหมดจำลองสอบ — สุ่มสตริงใหม่ + เช็คลิสต์ก่อนเข้าห้องสอบ</h2>
+          <p>ฝึกตรวจสตริงสุ่มชุดใหม่บน DFA (CLO #1.1) และ NFA (CLO #1.2) เพื่อเช็คว่าเข้าใจจริงไม่ได้จำคำตอบ</p>
+        </div>
+        <button class="btn btn-primary" id="mock-regen-btn">สุ่มโจทย์ชุดใหม่ 8 ข้อ</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>แบบทดสอบสุ่ม (4 ข้อ DFA + 4 ข้อ NFA)</h3>
+            <p class="panel-sub">อิงจากแผนภาพ CLO #1.1 และ CLO #1.2 — กดตอบให้ครบแล้วตรวจคะแนนทันที</p>
+          </div>
+          <span class="badge" id="mock-score-badge">คะแนน: 0 / 8</span>
+        </div>
+
+        <div class="quiz-grid" id="mock-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>เช็คลิสต์ความพร้อมก่อนเข้าสอบ 9:00 น.</h3>
+            <p class="panel-sub">ติ๊กแต่ละข้อเมื่อมั่นใจว่าเขียนได้เองโดยไม่เปิดโน้ต (Closed book / Closed notes)</p>
+          </div>
+        </div>
+        <ul class="checklist" id="prep-checklist">
+          <li><label><input type="checkbox" /><span><strong>CLO #1.1 (DFA):</strong> เขียนลำดับ state ได้ครบ n+1 ตัว (เริ่มจาก q1) และอธิบายได้ว่าภาษาคือสตริงไม่ว่างที่ a, b สลับกัน</span></label></li>
+          <li><label><input type="checkbox" /><span><strong>CLO #1.2 (NFA):</strong> ไม่ลืมแตกเงาตามเส้น ε ทันทีที่เข้า state 1 และรู้เหตุผลที่ abbb ผ่านแต่ abbbb ไม่ผ่าน</span></label></li>
+          <li><label><input type="checkbox" /><span><strong>HW #1 Problem 1(a):</strong> อธิบายได้ชัดเจนว่าทำไม degree 0 กับ n−1 เกิดพร้อมกันไม่ได้ แล้วปิดด้วย Pigeonhole Principle</span></label></li>
+          <li><label><input type="checkbox" /><span><strong>HW #1 Problem 1(b):</strong> จำเซตตัวอย่าง L_n = { b, ab, aab, ..., a^(n-1)b } และพิสูจน์ 2 กรณี (i &gt; j และ i &lt; j) ได้คล่อง</span></label></li>
+          <li><label><input type="checkbox" /><span><strong>HW #1 Problem 1(c):</strong> เขียน Induction เลขคี่ได้แม่น (Base n=1, Hypothesis k, Step k+2 จัดรูปได้ ((k+3)/2)²)</span></label></li>
+          <li><label><input type="checkbox" /><span><strong>HW #1 Problem 2 &amp; 3:</strong> เช็กลูกศรออกครบทุกตัวอักษรใน Σ ทุก state, วาด Grid 2×3 สำหรับเงื่อนไขคู่/คี่ + นับจำนวนได้, และระวังเส้นถอยหลังของ aba</span></label></li>
+          <li><label><input type="checkbox" /><span><strong>HW #1 Problem 4:</strong> เขียน 5-tuple ของ Product Construction (Intersection/Union) และ Complement (F' = Q \ F บน DFA) ได้โดยไม่เปิดโพย</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    EN813002 (2569/2) Interactive Exam Studio · สร้างขึ้นเพื่อช่วยทบทวน CLO #1.1 (DFA), CLO #1.2 (NFA) และ Quiz #1 (Homework #1)
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
