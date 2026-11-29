@@ -131,13 +131,13 @@
     });
   });
 
-  // HW#1 sub-pills
+  // HW#1 sub-pills (supports single problem or 'all')
   document.querySelectorAll('.hw-pill').forEach(pill => {
     pill.addEventListener('click', () => {
       const id = pill.dataset.hw;
       document.querySelectorAll('.hw-pill').forEach(p => p.classList.toggle('active', p === pill));
       document.querySelectorAll('.hw-pane').forEach(pane => {
-        pane.classList.toggle('active', pane.id === `hw-${id}`);
+        pane.classList.toggle('active', id === 'all' || pane.id === `hw-${id}`);
       });
     });
   });
@@ -1204,36 +1204,42 @@
 
   document.getElementById('p1c-slider').addEventListener('input', e => renderP1c(Number(e.target.value)));
 
-  // --- Problem 2(a): Step-by-step DFA drawing ---
+  // --- Problem 2(a): Step-by-step DFA drawing + String Tester ---
+  const P2A_TRANS = {
+    q1: { '0': 'q4', '1': 'q2' },
+    q2: { '0': 'q1', '1': 'q3' },
+    q3: { '0': 'q3', '1': 'q3' },
+    q4: { '0': 'q3', '1': 'q1' },
+  };
+  const P2A_ACCEPT = new Set(['q2', 'q4']);
+  let p2aCurrentStep = 4;
+  let p2aHighlightState = null;
+  let p2aHighlightAccept = false;
+
   function renderP2a(step) {
+    p2aCurrentStep = step;
     const svg = document.getElementById('p2a-svg');
     svg.innerHTML = '';
     addArrowDefs(svg, 'p2a');
 
     // Layout: q1 (110, 90), q2 (310, 90), q4 (110, 235), q3 (310, 235)
-    // δ:
-    // q1 -0-> q4, q1 -1-> q2
-    // q2 -0-> q1, q2 -1-> q3
-    // q3 -0,1-> q3
-    // q4 -0-> q3, q4 -1-> q1
     if (step >= 3) {
-      // 0-transitions (blue)
       drawEdge(svg, 'p2a-q1-0', 'M 98 118 Q 76 162 98 207', 66, 164, '0', { stroke: '#1D4ED8', marker: 'url(#p2a-arr-dfa)', labelColor: '#1D4ED8' });
       drawEdge(svg, 'p2a-q2-0', 'M 282 104 Q 210 124 138 104', 210, 122, '0', { stroke: '#1D4ED8', marker: 'url(#p2a-arr-dfa)', labelColor: '#1D4ED8' });
       drawEdge(svg, 'p2a-q4-0', 'M 138 235 L 278 235', 210, 254, '0', { stroke: '#1D4ED8', marker: 'url(#p2a-arr-dfa)', labelColor: '#1D4ED8' });
       drawEdge(svg, 'p2a-q3-0', 'M 336 220 C 398 190, 398 280, 336 250', 402, 235, step >= 4 ? '0, 1' : '0', { stroke: step >= 4 ? '#171A21' : '#1D4ED8', marker: step >= 4 ? 'url(#p2a-arr)' : 'url(#p2a-arr-dfa)' });
     }
     if (step >= 4) {
-      // 1-transitions (teal)
       drawEdge(svg, 'p2a-q1-1', 'M 138 76 Q 210 56 282 76', 210, 56, '1', { stroke: '#0F766E', marker: 'url(#p2a-arr-hw)', labelColor: '#0F766E' });
       drawEdge(svg, 'p2a-q2-1', 'M 310 118 L 310 205', 328, 164, '1', { stroke: '#0F766E', marker: 'url(#p2a-arr-hw)', labelColor: '#0F766E' });
       drawEdge(svg, 'p2a-q4-1', 'M 122 207 Q 144 162 122 118', 152, 164, '1', { stroke: '#0F766E', marker: 'url(#p2a-arr-hw)', labelColor: '#0F766E' });
     }
 
-    drawState(svg, 'q1', 110, 90, 'q1', { isStart: step >= 2, isAccept: false, startArrow: 'url(#p2a-arr)' });
-    drawState(svg, 'q2', 310, 90, 'q2', { isStart: false, isAccept: step >= 2 });
-    drawState(svg, 'q4', 110, 235, 'q4', { isStart: false, isAccept: step >= 2 });
-    drawState(svg, 'q3', 310, 235, 'q3', { isStart: false, isAccept: false });
+    const stCls = (id) => (step >= 4 && p2aHighlightState === id) ? (p2aHighlightAccept ? 'accepted' : 'rejected') : '';
+    drawState(svg, 'q1', 110, 90, 'q1', { isStart: step >= 2, isAccept: false, cls: stCls('q1'), startArrow: 'url(#p2a-arr)' });
+    drawState(svg, 'q2', 310, 90, 'q2', { isStart: false, isAccept: step >= 2, cls: stCls('q2') });
+    drawState(svg, 'q4', 110, 235, 'q4', { isStart: false, isAccept: step >= 2, cls: stCls('q4') });
+    drawState(svg, 'q3', 310, 235, 'q3', { isStart: false, isAccept: false, cls: stCls('q3') });
 
     const notes = {
       1: 'ขั้นที่ 1: วาดวงกลมของ state ทั้ง 4 ตัวจาก Q = {q1, q2, q3, q4} วางเป็นสี่เหลี่ยมให้เส้นไม่ตัดกัน',
@@ -1244,12 +1250,37 @@
     document.getElementById('p2a-step-note').textContent = notes[step];
   }
 
+  function runP2aTest(raw) {
+    const cleaned = raw.replace(/[^01]/g, '').slice(0, 10);
+    document.getElementById('p2a-input').value = cleaned;
+    let cur = 'q1';
+    const seq = ['q1'];
+    for (const ch of cleaned) {
+      cur = P2A_TRANS[cur][ch];
+      seq.push(cur);
+    }
+    const ok = P2A_ACCEPT.has(cur);
+    p2aHighlightState = cur;
+    p2aHighlightAccept = ok;
+    document.querySelectorAll('[data-p2a-step]').forEach(b => b.classList.toggle('btn-primary', b.dataset.p2aStep === '4'));
+    renderP2a(4);
+    const out = document.getElementById('p2a-trace-out');
+    out.style.color = ok ? 'var(--accept-accent)' : 'var(--reject-accent)';
+    out.textContent = `"${cleaned || 'ε'}": ${seq.join(' → ')} → ${ok ? 'ACCEPT ✓' : 'REJECT ✕'}`;
+  }
+
   document.querySelectorAll('[data-p2a-step]').forEach(btn => {
     btn.addEventListener('click', () => {
+      p2aHighlightState = null;
       document.querySelectorAll('[data-p2a-step]').forEach(b => b.classList.remove('btn-primary'));
       btn.classList.add('btn-primary');
       renderP2a(Number(btn.dataset.p2aStep));
     });
+  });
+  document.getElementById('p2a-run-btn').addEventListener('click', () => runP2aTest(document.getElementById('p2a-input').value));
+  document.getElementById('p2a-input').addEventListener('keydown', e => { if (e.key === 'Enter') runP2aTest(e.target.value); });
+  document.querySelectorAll('[data-p2a-sample]').forEach(btn => {
+    btn.addEventListener('click', () => runP2aTest(btn.dataset.p2aSample));
   });
 
   // --- Problem 2(b): Interactive Diagram <-> Table Highlight ---
@@ -1625,6 +1656,91 @@
 
   document.getElementById('mock-regen-btn').addEventListener('click', generateMockExam);
 
+  // --- Homework #1 Quiz Practice (Problem 1–4) ---
+  const HW_MOCK_QUESTIONS = [
+    {
+      tag: 'HW 1(a)',
+      q: 'ในกราฟที่มี 8 node ค่า degree คู่ใดที่ไม่สามารถเกิดขึ้นพร้อมกันได้?',
+      choices: ['0 และ 7', '1 และ 7', '0 และ 6'],
+      ans: 0,
+      why: 'ถ้ามี node ที่ degree = 7 แสดงว่าเชื่อมครบอีก 7 node ที่เหลือ จึงไม่มีทางมี node ที่ degree = 0 ได้ → เหลือรังแค่ 7 ค่าสำหรับ 8 node!',
+    },
+    {
+      tag: 'HW 1(b)',
+      q: 'เซตใดต่อไปนี้เป็น Prefix-Free Language ที่มีสมาชิก 3 ตัว?',
+      choices: ['{ a, ab, abc }', '{ b, ab, aab }', '{ a, aa, b }'],
+      ans: 1,
+      why: '{ b, ab, aab } ไม่มีคำไหนเป็นส่วนหัวของอีกคำ (ตัว b ปิดท้ายเป็นป้ายหยุด) ส่วนข้ออื่น a เป็น prefix ของ ab และ aa!',
+    },
+    {
+      tag: 'HW 1(c)',
+      q: 'ในการพิสูจน์ Induction ของผลบวกเลขคี่ 1+3+...+k = ((k+1)/2)² ขั้นถัดไปต้องพิสูจน์สำหรับค่าใด?',
+      choices: ['k + 1', 'k + 2', '2k + 1'],
+      ans: 1,
+      why: 'เพราะ k เป็นเลขคี่ เลขคี่ตัวถัดไปคือ k + 2 และต้องจัดรูปจากฝั่งซ้ายให้ได้ ((k + 3)/2)²!',
+    },
+    {
+      tag: 'HW 2(b)',
+      q: 'จากรูป DFA ใน Problem 2(b) เซตของ Accept states (F) คือข้อใด?',
+      choices: ['{ q4 }', '{ q1, q4 }', '{ q2, q4 }'],
+      ans: 1,
+      why: 'q1 เป็นทั้ง Start state และวงกลม 2 ชั้น (Accept state) คู่กับ q4 ดังนั้น F = { q1, q4 }!',
+    },
+    {
+      tag: 'HW 3.1',
+      q: 'ใน DFA "ลงท้ายด้วย aba" เมื่ออยู่ที่ state q3 (ลงท้าย aba) แล้วอ่านตัว b ต้องเดินกลับไปที่ state ใด?',
+      choices: ['q0 (เริ่มใหม่)', 'q1 (ลงท้าย a)', 'q2 (ลงท้าย ab)'],
+      ans: 2,
+      why: 'aba + b = abab ซึ่งลงท้ายด้วย ab จึงต้องถอยไป q2 เพื่อให้สตริงอย่าง ababa สามารถ accept ได้!',
+    },
+    {
+      tag: 'HW 4(b)',
+      q: 'การพิสูจน์ Complement ด้วยวิธีสลับ F\' = Q \\ F สามารถใช้ได้กับเครื่องแบบใด?',
+      choices: ['DFA เท่านั้น', 'NFA เท่านั้น', 'ใช้ได้ทั้ง DFA และ NFA ตรงๆ'],
+      ans: 0,
+      why: 'ใช้ได้กับ DFA เท่านั้น! เพราะ DFA มีเส้นทางเดียวเสมอ (ถ้าใช้กับ NFA ตรงๆ จะผิดเพราะมีหลายร่างพร้อมกัน)',
+    },
+  ];
+
+  function buildHWMockExam() {
+    const grid = document.getElementById('hw-mock-grid');
+    if (!grid) return;
+    let hwScore = 0;
+    document.getElementById('hw-mock-score').textContent = `คะแนน HW: 0 / ${HW_MOCK_QUESTIONS.length}`;
+    grid.innerHTML = '';
+
+    HW_MOCK_QUESTIONS.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'q-item';
+      let done = false;
+      const btns = item.choices.map((c, idx) => `<button class="choice-btn" data-idx="${idx}">${c}</button>`).join('');
+      card.innerHTML = `
+        <div style="display:flex; align-items:flex-start; gap:0.5rem;">
+          <span class="badge hw" style="flex-shrink:0;">${item.tag}</span>
+          <span style="font-size:0.9rem; font-weight:600; color:var(--ink-primary); line-height:1.45;">${item.q}</span>
+        </div>
+        <div class="q-choices" style="flex-wrap:wrap;">${btns}</div>
+        <div class="q-feedback"></div>
+      `;
+      card.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (done) return;
+          done = true;
+          const picked = Number(btn.dataset.idx);
+          const ok = picked === item.ans;
+          if (ok) hwScore++;
+          document.getElementById('hw-mock-score').textContent = `คะแนน HW: ${hwScore} / ${HW_MOCK_QUESTIONS.length}`;
+          card.classList.add(ok ? 'correct' : 'wrong');
+          btn.classList.add(ok ? 'picked-accept' : 'picked-reject');
+          const fb = card.querySelector('.q-feedback');
+          fb.innerHTML = `<strong>${ok ? 'ถูกต้อง ✓' : `เฉลย: ${item.choices[item.ans]}`}</strong> — ${item.why}`;
+          fb.classList.add('show');
+        });
+      });
+      grid.appendChild(card);
+    });
+  }
+
   /* ========================================================================
      INITIALIZE ALL VIEWS
      ======================================================================== */
@@ -1636,6 +1752,7 @@
   renderP1b(4);
   renderP1c(4);
   renderP2a(4);
+  runP2aTest('100');
   syncP2b();
   renderP3a('ababa');
   renderP3b();
@@ -1643,4 +1760,5 @@
   renderP4a();
   renderP4b();
   generateMockExam();
+  buildHWMockExam();
 })();
